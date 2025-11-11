@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Hidroponik IoT</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 Dashboard Monitoring Hidroponik IoT</h1>
+            <p class="subtitle">Sistem Monitoring Real-time Tanaman Hidroponik</p>
+        </header>
+
+        <div class="status-container">
+            <div class="status-card" id="status-connected">
+                <h3>Status Koneksi</h3>
+                <div class="status-indicator disconnected"></div>
+                <p id="connection-status">Menghubungkan...</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Sensor Data Cards -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>🌡️ Suhu Udara</h3>
+                </div>
+                <div class="card-body">
+                    <div class="sensor-value" id="temperature-value">-- °C</div>
+                    <div class="sensor-status" id="temperature-status">Membaca data...</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>💧 Kelembapan</h3>
+                </div>
+                <div class="card-body">
+                    <div class="sensor-value" id="humidity-value">-- %</div>
+                    <div class="sensor-status" id="humidity-status">Membaca data...</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>☀️ Kecerahan Cahaya</h3>
+                </div>
+                <div class="card-body">
+                    <div class="sensor-value" id="brightness-value">-- %</div>
+                    <div class="sensor-status" id="brightness-status">Membaca data...</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>💦 Status Pompa</h3>
+                </div>
+                <div class="card-body">
+                    <div class="sensor-value" id="pump-status">--</div>
+                    <div class="control-buttons">
+                        <button class="btn btn-success" onclick="controlPump('ON')">HIDUPKAN</button>
+                        <button class="btn btn-danger" onclick="controlPump('OFF')">MATIKAN</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-container">
+            <div class="chart-card">
+                <h3>📊 Grafik Sensor 24 Jam Terakhir</h3>
+                <canvas id="sensorChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Data History -->
+        <div class="history-container">
+            <h3>📋 Riwayat Data Sensor</h3>
+            <div class="table-container">
+                <table id="sensor-history">
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Suhu (°C)</th>
+                            <th>Kelembapan (%)</th>
+                            <th>Kecerahan (%)</th>
+                            <th>Status Pompa</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MQTT Control -->
+        <div class="control-container">
+            <h3>🎛️ Kontrol Manual</h3>
+            <div class="control-buttons-grid">
+                <button class="btn btn-primary" onclick="requestStatus()">🔄 Minta Status Terkini</button>
+                <button class="btn btn-warning" onclick="resetSystem()">🔄 Reset Sistem</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
